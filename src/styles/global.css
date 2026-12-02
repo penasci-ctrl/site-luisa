@@ -33,9 +33,10 @@ ul, ol { padding: 0; list-style: none; }
 /* ------------------------------------------------------------ moldura fixa (modo diferença: lê sobre foto e sobre branco) */
 .dif { mix-blend-mode: difference; color: #fff; }
 .bar { position: fixed; z-index: 30; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-wrap: nowrap; align-items: baseline; justify-content: space-between; gap: 24px; padding: 0 var(--edge); pointer-events: none; }
-.bar ul { display: flex; flex-wrap: nowrap; align-items: baseline; }
-.bar li { flex: 0 0 var(--c); white-space: nowrap; }
-.bar li:last-child { flex: 0 0 auto; }
+.bar ul { display: flex; flex: none; flex-wrap: nowrap; align-items: baseline; width: max-content; }
+/* largura explícita nos itens: o Safari ignora o flex-basis ao calcular o tamanho do grupo e cortava o lado direito */
+.bar li { flex: 0 0 var(--c); width: var(--c); white-space: nowrap; }
+.bar li:last-child { flex: 0 0 auto; width: auto; }
 .bar a, .bar button, .foot a { pointer-events: auto; }
 .bar .lang { display: flex; gap: 10px; }
 .foot { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 24px; padding: var(--edge); pointer-events: none; }
@@ -94,8 +95,8 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 800px) {
   :root { --c2: 0px; }
   .bar { flex-direction: column; align-items: stretch; gap: 6px; }
-  .bar ul { justify-content: space-between; gap: 12px; }
-  .bar li, .bar li:last-child { flex: 0 1 auto; }
+  .bar ul { justify-content: space-between; gap: 12px; width: auto; }
+  .bar li, .bar li:last-child { flex: 0 1 auto; width: auto; }
   .top, .about { grid-template-columns: 1fr; gap: 13px; padding-top: 18px; }
   .top .right { text-align: left; align-items: flex-start; }
   .list { grid-template-columns: minmax(0, 1fr); gap: 13px; }
